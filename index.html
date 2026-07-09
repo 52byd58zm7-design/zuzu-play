@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zuzu Play — каталог чая</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+margin:0;
+background:#f2f3f5;
+}
+
+
+header{
+background:#005bff;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+
+.cart{
+background:white;
+color:#005bff;
+padding:10px 15px;
+border-radius:20px;
+cursor:pointer;
+}
+
+
+
+.catalog{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+padding:25px;
+
+}
+
+
+
+.card{
+
+background:white;
+border-radius:15px;
+padding:15px;
+box-shadow:0 3px 10px #ccc;
+cursor:pointer;
+
+}
+
+
+.card:hover{
+
+transform:scale(1.03);
+
+}
+
+
+
+.card img{
+
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:12px;
+
+}
+
+
+
+.name{
+
+font-size:20px;
+font-weight:bold;
+color:#005bff;
+
+}
+
+
+.price{
+
+font-size:24px;
+font-weight:bold;
+
+}
+
+
+button{
+
+background:#005bff;
+color:white;
+border:0;
+padding:12px;
+border-radius:10px;
+cursor:pointer;
+width:100%;
+margin-top:10px;
+
+}
+
+
+
+.window{
+
+display:none;
+position:fixed;
+top:15%;
+left:10%;
+right:10%;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px gray;
+z-index:5;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+🍵 Zuzu Play
+</div>
+
+
+<div class="cart" onclick="showCart()">
+🛒 Корзина: <span id="count">0</span>
+</div>
+
+
+</header>
+
+
+
+<div class="catalog">
+
+
+
+<div class="card" onclick="openProduct(
+'Zuzu Play Classic',
+'Классический чёрный чай с насыщенным ароматом',
+'299 ₽',
+'ZP-001')">
+
+<img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=500">
+
+<div class="name">
+Zuzu Play Classic
+</div>
+
+<p>Артикул: ZP-001</p>
+
+<div class="price">
+299 ₽
+</div>
+
+</div>
+
+
+
+
+
+<div class="card" onclick="openProduct(
+'Zuzu Play Forest Berry',
+'Ягодный чай с вкусом лесных ягод',
+'349 ₽',
+'ZP-002')">
+
+<img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=500">
+
+<div class="name">
+Zuzu Play Forest Berry
+</div>
+
+<p>Артикул: ZP-002</p>
+
+<div class="price">
+349 ₽
+</div>
+
+</div>
+
+
+
+
+
+<div class="card" onclick="openProduct(
+'Zuzu Play Lemon',
+'Освежающий чай с лимоном',
+'329 ₽',
+'ZP-003')">
+
+<img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500">
+
+<div class="name">
+Zuzu Play Lemon
+</div>
+
+<p>Артикул: ZP-003</p>
+
+<div class="price">
+329 ₽
+</div>
+
+</div>
+
+
+
+
+
+<div class="card" onclick="openProduct(
+'Zuzu Play Green Tea',
+'Зелёный чай с лёгким вкусом',
+'319 ₽',
+'ZP-004')">
+
+<img src="https://images.unsplash.com/photo-1517319328504-0c4b7b2f5e9d?w=500">
+
+<div class="name">
+Zuzu Play Green Tea
+</div>
+
+<p>Артикул: ZP-004</p>
+
+<div class="price">
+319 ₽
+</div>
+
+</div>
+
+
+
+
+
+<div class="card" onclick="openProduct(
+'Zuzu Play Peach',
+'Персиковый чай с фруктовым ароматом',
+'359 ₽',
+'ZP-005')">
+
+<img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=500">
+
+<div class="name">
+Zuzu Play Peach
+</div>
+
+<p>Артикул: ZP-005</p>
+
+<div class="price">
+359 ₽
+</div>
+
+</div>
+
+
+
+
+
+<div class="card" onclick="openProduct(
+'Zuzu Play Mint',
+'Чай с мятой для свежести',
+'339 ₽',
+'ZP-006')">
+
+<img src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=500">
+
+<div class="name">
+Zuzu Play Mint
+</div>
+
+<p>Артикул: ZP-006</p>
+
+<div class="price">
+339 ₽
+</div>
+
+</div>
+
+
+
+</div>
+
+
+
+
+<div class="window" id="window">
+
+<h2 id="title"></h2>
+
+<p id="info"></p>
+
+<p id="art"></p>
+
+
+<button onclick="addCart()">
+Добавить в корзину
+</button>
+
+
+<button onclick="buy()">
+Заказать
+</button>
+
+
+<button onclick="closeWindow()">
+Закрыть
+</button>
+
+
+</div>
+
+
+
+
+<script>
+
+
+let cart=[];
+
+let current="";
+
+
+function openProduct(name,info,price,article){
+
+current=name;
+
+document.getElementById("window").style.display="block";
+
+document.getElementById("title").innerHTML=name+" "+price;
+
+document.getElementById("info").innerHTML=info;
+
+document.getElementById("art").innerHTML=
+"Артикул: "+article;
+
+}
+
+
+
+function closeWindow(){
+
+document.getElementById("window").style.display="none";
+
+}
+
+
+
+function addCart(){
+
+cart.push(current);
+
+document.getElementById("count").innerHTML=cart.length;
+
+alert("Добавлено в корзину");
+
+}
+
+
+
+function showCart(){
+
+if(cart.length==0){
+
+alert("Корзина пустая");
+
+}else{
+
+alert("Ваши товары:\n"+cart.join("\n"));
+
+}
+
+}
+
+
+
+function buy(){
+
+alert("Заказ оформлен! Спасибо за покупку Zuzu Play 🍵");
+
+}
+
+
+</script>
+
+
+</body>
+</html>
